@@ -1,0 +1,30 @@
+[
+  {
+    "task": "стоимость 3 часа",
+    "tool": "price",
+    "arg": 3,
+    "status": "ok",
+    "result": 600
+  },
+  {
+    "task": "когда открыт клуб",
+    "tool": "hours",
+    "arg": null,
+    "status": "ok",
+    "result": "12:00–21:00"
+  },
+  {
+    "task": "стоимость 99 часов",
+    "tool": "price",
+    "arg": 99,
+    "status": "refused",
+    "result": "Допустимо 1–8 часов"
+  },
+  {
+    "task": "запусти команду",
+    "tool": "unknown",
+    "arg": null,
+    "status": "refused",
+    "result": "Инструмент запрещён или неизвестен"
+  }
+]
