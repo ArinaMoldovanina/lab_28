@@ -83,3 +83,23 @@ for h in boundary_cases:
         task = f'стоимость {h} часа'
     res = run_agent(task)
     print(f"{task:<25} -> status={res['status']:<8} result={res['result']}")
+    
+    print('\n--- Задание 3. Ошибка проверяющего ---')
+
+# Сохраняем оригинал
+original_calc_price = calc_price
+
+# Подменяем на версию, возвращающую строку
+def bad_calc_price(hours):
+    if type(hours) is not int or not 1 <= hours <= 8:
+        raise ValueError('Допустимо 1–8 часов')
+    return "600"   # ← строка вместо int
+
+TOOLS['price'] = bad_calc_price
+res_bad = run_agent('стоимость 3 часа')
+print(f"С подменой (строка):  {res_bad}")
+
+# Возвращаем правильную функцию
+TOOLS['price'] = original_calc_price
+res_ok = run_agent('стоимость 3 часа')
+print(f"После восстановления: {res_ok}")
