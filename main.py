@@ -73,3 +73,13 @@ for row in log:
 with open('agent_log.json','w',encoding='utf-8') as f:
     json.dump(log,f,ensure_ascii=False,indent=2)
 print(run_agent('какое оборудование есть в клубе?'))
+
+print('\n--- Задание 2. Границы ---')
+boundary_cases = [-1, 0, 1, 8, 9, None]
+for h in boundary_cases:
+    if h is None:
+        task = 'сколько стоит аренда'
+    else:
+        task = f'стоимость {h} часа'
+    res = run_agent(task)
+    print(f"{task:<25} -> status={res['status']:<8} result={res['result']}")
